@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Página do QR Code do Início (app do PC): escolhe Android (APK) ou iPhone (versão web, com o guia da Tela de Início).
+     Publicada em kmazzo.github.io/Aura-e-ego-celular/baixar/ por scripts/publish-web.mjs. Sem scripts de fora. -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0910" />
+    <title>Baixar o Aura e Ego no celular</title>
+    <link rel="icon" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        background: radial-gradient(120% 60% at 50% 0%, #1d1430 0%, #0a0910 60%);
+        color: #f4f2f8; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+        padding: max(env(safe-area-inset-top), 24px) 20px max(env(safe-area-inset-bottom), 24px);
+        display: flex; flex-direction: column; align-items: center;
+      }
+      main { width: 100%; max-width: 420px; display: flex; flex-direction: column; flex: 1; }
+      .head { text-align: center; margin-top: 28px; }
+      .head img { width: 84px; height: 84px; border-radius: 22px; box-shadow: 0 12px 40px -12px rgba(139, 92, 246, 0.6); }
+      h1 { font-size: 24px; margin: 16px 0 4px; }
+      .head p { margin: 0; color: #b8b1c8; font-size: 14px; }
+      .ask { margin: 34px 0 12px; color: #b8b1c8; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+      a.opt {
+        display: flex; align-items: center; gap: 14px; padding: 16px; margin-bottom: 12px; border-radius: 16px;
+        background: #121019; border: 1px solid #2a2538; color: inherit; text-decoration: none; position: relative;
+      }
+      a.opt:active { background: #1a1724; }
+      a.opt.best { border-color: #8b5cf6; background: linear-gradient(180deg, rgba(139, 92, 246, 0.14), #121019); }
+      .ico { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; flex-shrink: 0; }
+      .android .ico { background: rgba(34, 197, 94, 0.14); color: #4ade80; }
+      .iphone .ico { background: rgba(167, 139, 250, 0.16); color: #c4b5fd; }
+      .opt b { display: block; font-size: 17px; }
+      .opt small { display: block; color: #b8b1c8; font-size: 12.5px; margin-top: 2px; }
+      .go { margin-left: auto; color: #7a7389; font-size: 22px; }
+      .tag {
+        position: absolute; top: -9px; right: 14px; background: #8b5cf6; color: #fff; font-size: 10.5px; font-weight: 700;
+        padding: 2px 8px; border-radius: 99px; display: none;
+      }
+      a.opt.best .tag { display: block; }
+      .note { margin-top: auto; padding-top: 28px; color: #7a7389; font-size: 12px; text-align: center; }
+      .note b { color: #b8b1c8; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="head">
+        <img src="../icon-192.png" alt="" />
+        <h1>Aura e Ego no celular</h1>
+        <p>Acompanhe e comande as contas do seu PC de qualquer lugar.</p>
+      </div>
+
+      <p class="ask">Qual é o seu celular?</p>
+
+      <a class="opt android" id="android" href="https://github.com/Kmazzo/Aura-e-ego-celular/releases/latest/download/Aura-e-Ego-Celular.apk">
+        <span class="tag">O seu</span>
+        <span class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/><path d="M9 18h6"/></svg>
+        </span>
+        <span><b>Android</b><small>Baixa o app (APK). Depois ele se atualiza sozinho.</small></span>
+        <span class="go">›</span>
+      </a>
+
+      <a class="opt iphone" id="iphone" href="../?instalar">
+        <span class="tag">O seu</span>
+        <span class="ico">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4"/><path d="M12 10v6m-3-3h6"/></svg>
+        </span>
+        <span><b>iPhone</b><small>Abre o app no Safari e mostra como pôr o atalho na Tela de Início.</small></span>
+        <span class="go">›</span>
+      </a>
+
+      <p class="note">
+        O app do celular só mostra o que o <b>Aura e Ego do PC</b> manda. Depois de abrir, gere o código em
+        Configurações → Celular, no PC.
+      </p>
+    </main>
+    <script>
+      // Destaca a opção do aparelho de quem abriu (o iPad novo se apresenta como Mac, mas tem toque).
+      var ua = navigator.userAgent;
+      var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var best = ios ? "iphone" : /Android/i.test(ua) ? "android" : null;
+      if (best) document.getElementById(best).classList.add("best");
+    </script>
+  </body>
+</html>
